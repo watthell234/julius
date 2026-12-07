@@ -10,7 +10,7 @@
 <meta property="og:description" content="Born in the United States, raised in the Dominican Republic, built in New York." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Alegreya:ital,wght@0,400;0,500;0,800;1,400&family=Alegreya+SC:wght@400;500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&family=Cinzel+Decorative:wght@700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
 <style>
 /* Layout: a bound book on a desk. Two-page spreads on wide screens, one page at a time on phones; every leaf turns on its spine. Inside, a Tufte page (footnotes, figures to scale, booktabs table) set like a Tudor octavo: blackletter initials, Fell small caps, running heads, folios and catchwords. */
 :root {
@@ -29,10 +29,18 @@
   --cover: #4e1414;
   --cover-deep: #2e0b0b;
   --gilt: #d1aa55;
-  --body: "EB Garamond", Garamond, "Palatino Linotype", Palatino, Georgia, serif;
-  --caps: "IM Fell English SC", "EB Garamond", Garamond, Georgia, serif;
-  --black: "UnifrakturMaguntia", "Old English Text MT", "EB Garamond", serif;
+  /* Type: four interchangeable sets (text, labels, initials). Literata is the default:
+     it was drawn for reading books on screens, with a tall x-height that holds up at phone size. */
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --caps: "Literata", Georgia, "Times New Roman", serif;
+  --caps-variant: small-caps; /* capitals stay full height, so labels like "Part V" stay legible */
+  --black: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --black-weight: 700;
+  --fs: 1;
+  --lh: 1.5;
   --pw: min(480px, calc(100vw - 32px));
+  --ratio: 1.5; /* page height / width; phones get a taller page so the text can be larger */
+  --mfs: 1;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -83,7 +91,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outli
 
 .stage { flex: 1; min-height: 0; display: grid; place-items: center; perspective: 2600px; padding: 6px 0 0; overflow: hidden; }
 .book {
-  position: relative; width: calc(var(--pw) * 2); height: calc(var(--pw) * 1.5);
+  position: relative; width: calc(var(--pw) * 2); height: calc(var(--pw) * var(--ratio));
   transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, .1, .2, 1);
 }
 .book.single { width: var(--pw); }
@@ -113,28 +121,28 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outli
 
 /* ---------- the page ---------- */
 .page {
-  position: relative; width: var(--pw); height: calc(var(--pw) * 1.5);
+  position: relative; width: var(--pw); height: calc(var(--pw) * var(--ratio));
   background: var(--paper); color: var(--ink);
-  font-size: calc(var(--pw) * .037); line-height: 1.45;
+  font-size: calc(var(--pw) * .037 * var(--fs) * var(--mfs)); line-height: var(--lh);
   padding: calc(var(--pw) * .065) calc(var(--pw) * .09) calc(var(--pw) * .05);
   display: flex; flex-direction: column; overflow: hidden;
   background-image: linear-gradient(90deg, rgba(0, 0, 0, .10), rgba(0, 0, 0, 0) 7%);
 }
 .page.verso { background-image: linear-gradient(270deg, rgba(0, 0, 0, .10), rgba(0, 0, 0, 0) 7%); }
 .face .page { width: 100%; height: 100%; }
-.run { font-family: var(--caps); font-size: .78em; color: var(--ink-soft); text-align: center; letter-spacing: .1em; flex: none; margin-bottom: .9em; }
+.run { font-family: var(--caps); font-size: .84em; color: var(--ink-soft); text-align: center; letter-spacing: .1em; flex: none; margin-bottom: .9em; }
 .pbody { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.foot { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; font-size: .8em; color: var(--ink-soft); padding-top: .6em; }
+.foot { flex: none; display: grid; grid-template-columns: 1fr auto 1fr; align-items: baseline; font-size: .84em; color: var(--ink-soft); padding-top: .6em; }
 .foot .folio { grid-column: 2; }
 .foot .catch { grid-column: 3; justify-self: end; font-style: italic; }
 .page p { margin: 0 0 .75em; hyphens: auto; -webkit-hyphens: auto; text-align: justify; }
 .page h2 { font-weight: 400; font-style: italic; font-size: 1.75em; line-height: 1.1; margin: 0 0 .6em; text-wrap: balance; }
-.page .part-no { display: block; font-family: var(--caps); font-style: normal; font-size: .52em; color: var(--oxblood); letter-spacing: .12em; margin-bottom: .35em; }
-.page .drop::first-letter { font-family: var(--black); float: left; font-size: 3.5em; line-height: .8; padding: .1em .1em 0 0; color: var(--oxblood); }
+.page .part-no { display: block; font-family: var(--caps); font-style: normal; font-size: .56em; color: var(--oxblood); letter-spacing: .12em; margin-bottom: .35em; }
+.page .drop::first-letter { font-family: var(--black); font-weight: var(--black-weight); float: left; font-size: 3.5em; line-height: .8; padding: .1em .1em 0 0; color: var(--oxblood); }
 .page .meta { font-family: var(--caps); font-size: .82em; color: var(--ink-soft); text-align: left; }
 .ref { font-variant-numeric: lining-nums; font-size: .65em; vertical-align: super; line-height: 0; color: var(--oxblood); }
 .pbody > .content { margin-block: auto; }
-.notes { margin-top: 0; padding-top: .5em; font-size: .78em; line-height: 1.35; color: var(--ink-soft); }
+.notes { margin-top: 0; padding-top: .5em; font-size: .84em; line-height: 1.35; color: var(--ink-soft); }
 .notes::before { content: ""; display: block; width: 30%; border-top: 1px solid var(--ink-soft); margin-bottom: .5em; }
 .notes p { text-align: left; margin-bottom: .35em; }
 .notes .n { color: var(--oxblood); font-variant-numeric: lining-nums; margin-right: .3em; }
@@ -151,7 +159,7 @@ strong { font-weight: 600; }
   padding: calc(var(--pw) * .09) calc(var(--pw) * .06);
 }
 .cover .over { font-family: var(--caps); letter-spacing: .3em; font-size: .9em; }
-.cover h1 { font-family: var(--black); font-weight: 400; font-size: 3.1em; line-height: 1; margin: 0; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+.cover h1 { font-family: var(--black); font-weight: var(--black-weight); font-size: 2.6em; line-height: 1; margin: 0; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
 .cover .sub { font-style: italic; font-size: 1.15em; line-height: 1.35; max-width: 18em; margin: 0; }
 .cover .medal { width: 34%; height: auto; }
 .cover .medal .p1 { fill: none; stroke: var(--gilt); stroke-width: .7; } .cover .medal .p2 { fill: none; stroke: var(--gilt); stroke-width: .6; } .cover .medal .c { fill: var(--gilt); } .cover .medal .s { fill: var(--gilt); }
@@ -190,13 +198,13 @@ strong { font-weight: 600; }
 /* title page + contents */
 .title-page { text-align: center; }
 .title-page .kicker { font-family: var(--caps); color: var(--oxblood); font-size: .85em; letter-spacing: .12em; margin: .4em 0 1em; text-align: center; }
-.title-page h1 { font-weight: 400; font-style: italic; font-size: 2em; line-height: 1.08; margin: 0 0 .7em; text-wrap: balance; }
+.title-page h1 { font-weight: 400; font-style: italic; font-size: 1.8em; line-height: 1.08; margin: 0 0 .7em; text-wrap: balance; }
 .title-page h1 span { font-style: normal; }
-.title-page .lede { text-align: center; font-size: .95em; margin: 0 auto 1.1em; max-width: 26em; }
+.title-page .lede { text-align: center; font-size: .92em; margin: 0 auto .9em; max-width: 26em; }
 .contents { text-align: left; }
 .contents h3 { font-family: var(--caps); font-weight: 400; font-size: .85em; letter-spacing: .14em; color: var(--ink-soft); text-align: center; margin: 0 0 .5em; }
-.contents ol { list-style: none; margin: 0; padding: 0; font-size: .92em; }
-.contents li a { display: flex; gap: .4em; align-items: baseline; text-decoration: none; padding: .12em 0; }
+.contents ol { list-style: none; margin: 0; padding: 0; font-size: .88em; }
+.contents li a { display: flex; gap: .4em; align-items: baseline; text-decoration: none; padding: .06em 0; }
 .contents li a:hover .t { color: var(--oxblood); }
 .contents .k { font-family: var(--caps); color: var(--oxblood); width: 2.6em; flex: none; }
 .contents .dots { flex: 1; border-bottom: 1px dotted var(--ink-soft); transform: translateY(-.3em); }
@@ -227,7 +235,7 @@ strong { font-weight: 600; }
 .chart .subl { font-size: 15.5px; } .chart .bracket { fill: none; stroke: var(--ink-soft); stroke-width: .8; stroke-dasharray: 2 2; } .chart .edu { fill: var(--green); }
 .chart .nowline { stroke: var(--oxblood); stroke-width: .8; }
 .chart .now-t { fill: var(--oxblood); font-family: var(--caps); font-size: 14px; letter-spacing: .1em; }
-.figcap { font-size: .82em; color: var(--ink-soft); line-height: 1.35; }
+.figcap { font-size: .88em; color: var(--ink-soft); line-height: 1.35; }
 .figcap .sc { color: var(--ink); }
 table.figs { border-collapse: collapse; width: 100%; font-size: .86em; margin: .2em 0 .5em; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); line-height: 1.3; }
 table.figs caption { text-align: left; font-family: var(--caps); font-size: .95em; color: var(--ink-soft); padding-bottom: .3em; }
@@ -248,12 +256,32 @@ table.figs td.v.r { color: var(--oxblood); }
 .btn.ghost { background: transparent; color: var(--ink); }
 .btn:hover { background: var(--oxblood); border-color: var(--oxblood); color: var(--paper); }
 .finis { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 1em; }
-.finis .word { font-family: var(--black); font-size: 3em; color: var(--oxblood); margin: 0; text-align: center; }
+.finis .word { font-family: var(--black); font-weight: var(--black-weight); font-size: 3em; color: var(--oxblood); margin: 0; text-align: center; }
 .finis svg { width: 3em; height: 3em; }
 .finis .colophon { font-size: .82em; color: var(--ink-soft); max-width: 22em; text-align: center; font-style: italic; }
 
 /* drawn icons (no font glyphs) */
 .ic { width: .8em; height: .8em; display: inline-block; vertical-align: -.05em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* typeface sets: everything set in the label face also takes its small-caps setting */
+.sc, .run, .page .part-no, .page .meta, .cover .over, .cover .hint, .plate button, .map .lbl-sc, .map .key,
+.title-page .kicker, .contents h3, .contents .k, .lesson-plate .attr, .lesson-plate .code, .broadside .attr,
+.chart .now-t, table.figs caption, .values h3, .btn, .bar, .controls, .zoom button { font-variant-caps: var(--caps-variant); }
+html[data-type="alegreya"] {
+  --body: "Alegreya", Georgia, serif; --caps: "Alegreya SC", "Alegreya", Georgia, serif; --caps-variant: normal;
+  --black: "Alegreya", Georgia, serif; --black-weight: 800; --fs: 1.06; --lh: 1.45;
+}
+html[data-type="classic"] {
+  --body: "Crimson Pro", Georgia, serif; --caps: "Cinzel", Georgia, serif; --caps-variant: normal;
+  --black: "Cinzel", Georgia, serif; --black-weight: 600; --fs: 1.1; --lh: 1.42;
+}
+html[data-type="source"] {
+  --body: "Source Serif 4", Georgia, serif; --caps: "Source Serif 4", Georgia, serif; --caps-variant: small-caps;
+  --black: "Source Serif 4", Georgia, serif; --black-weight: 700; --fs: 1; --lh: 1.5;
+}
+.typeset { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 520px) { .bar .hide-sm { display: none; } .typeset select { max-width: 40vw; } }
+.typeset select { font: inherit; font-variant-caps: normal; font-family: var(--body); font-size: 14px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 3px 6px; max-width: 46vw; }
 
 /* controls */
 .controls {
@@ -282,8 +310,15 @@ table.figs td.v.r { color: var(--oxblood); }
 <body>
 <div class="timber" aria-hidden="true"></div>
 <div class="bar">
-  <span>Julius Gonzalez</span>
-  <span><button type="button" data-go="2">Contents</button> · <a href="https://www.atriums.ai/" target="_blank" rel="noopener" style="text-decoration:none">Atriums AI <svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" /></svg></a></span>
+  <label class="typeset" for="typeface">Type
+    <select id="typeface">
+      <option value="literata">Literata</option>
+      <option value="alegreya">Alegreya</option>
+      <option value="classic">Crimson &amp; Cinzel</option>
+      <option value="source">Source Serif</option>
+    </select>
+  </label>
+  <span><button type="button" data-go="2">Contents</button><span class="hide-sm"> · <a href="https://www.atriums.ai/" target="_blank" rel="noopener" style="text-decoration:none">Atriums AI <svg class="ic" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" /></svg></a></span></span>
 </div>
 
 <main class="stage" id="stage">
@@ -537,8 +572,12 @@ table.figs td.v.r { color: var(--oxblood); }
     const W = stage.clientWidth - 32;
     const H = stage.clientHeight - 16;
     const want = W >= 760 ? "spread" : "single";
-    const pw = Math.max(240, Math.floor(want === "spread" ? Math.min(W / 2, H / 1.5, 560) : Math.min(W, H / 1.5, 520)));
-    document.documentElement.style.setProperty("--pw", pw + "px");
+    // One page at a time on a phone: a taller page and slightly larger type, since the
+    // width (not the height) is what limits the page there.
+    const ratio = want === "spread" ? 1.5 : 1.62, mfs = want === "spread" ? 1 : 1.08;
+    const pw = Math.max(240, Math.floor(want === "spread" ? Math.min(W / 2, H / ratio, 560) : Math.min(W, H / ratio, 520)));
+    const rs = document.documentElement.style;
+    rs.setProperty("--pw", pw + "px"); rs.setProperty("--ratio", ratio); rs.setProperty("--mfs", mfs);
     if (want !== mode) {
       const p = mode ? pageOf(cur) : startPage();
       mode = want; build(); cur = Math.min(curFor(p), maxCur()); render(true);
@@ -631,6 +670,19 @@ table.figs td.v.r { color: var(--oxblood); }
     zoom.hidden = false; document.getElementById("zoom-close").focus();
   });
   document.getElementById("zoom-close").addEventListener("click", closeZoom);
+
+  // typeface sets
+  const typeSel = document.getElementById("typeface");
+  const setType = (v) => {
+    if (v === "literata") delete document.documentElement.dataset.type; else document.documentElement.dataset.type = v;
+    typeSel.value = v;
+    try { localStorage.setItem("jg-type", v); } catch (e) {}
+  };
+  let savedType = "literata";
+  try { savedType = localStorage.getItem("jg-type") || "literata"; } catch (e) {}
+  if (![...typeSel.options].some((o) => o.value === savedType)) savedType = "literata";
+  setType(savedType);
+  typeSel.addEventListener("change", () => setType(typeSel.value));
 
   // copy email
   const btn = document.getElementById("copy-email"), email = document.getElementById("email");
