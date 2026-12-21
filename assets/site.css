@@ -64,3 +64,4 @@ dl.facts dd{margin:0}
 .pn small{display:block;color:var(--mute);font-size:14px}
 .pn .n{text-align:right}
 @media (max-width:480px){.pn{grid-template-columns:minmax(0,1fr)}.pn .n{text-align:left}}
+.blurb{margin-top:1.6em}
