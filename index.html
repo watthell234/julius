@@ -10,42 +10,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#ececec);--mute:light-dark(#666,#9a9a9a);--rule:light-dark(#e6e6e6,#2a2a2a)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Literata",Georgia,serif}
-main{max-width:38rem;margin:0 auto;padding-block:clamp(48px,12vh,120px) 64px;padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px))}
-h1{font-size:clamp(32px,6vw,44px);line-height:1.05;font-weight:600;margin:0 0 .4em;letter-spacing:-.01em}
-p{margin:0 0 1em}
-.mute{color:var(--mute)}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:2px}
-h2{font-size:15px;font-weight:400;color:var(--mute);margin:2.6em 0 .6em}
-ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:1em;padding:.9em 0;border-bottom:1px solid var(--rule)}
-li .as{font-style:italic;color:var(--mute)}
-li a{font-weight:600}
-li span.d{display:block;color:var(--mute);font-size:15px;line-height:1.45;margin-top:.15em}
-@media (max-width:440px){li{grid-template-columns:minmax(0,1fr);gap:.1em}}
-footer{margin-top:2.6em;font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;gap:.4em 1.2em}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<main>
+<main class="wrap narrow">
   <h1>Julius Gonzalez</h1>
   <p>Product strategist in investment banking by day, building <a href="https://www.atriums.ai/">Atriums AI</a> after hours. Born in the US, raised in the Dominican Republic, based in New York.</p>
 
-  <h2>How I see myself</h2>
-  <ul>
-    <li><span class="as">A builder</span><div><a href="https://www.atriums.ai/">Atriums AI</a><span class="d">A room where a team talks through an idea and AI builds it before the meeting ends.</span></div></li>
-    <li><span class="as">An expert</span><div><a href="https://www.linkedin.com/in/juliuscgonzalez">AI in investment banking</a><span class="d">I launched Jefferies' first LLM-powered app and rolled out an AI agent across its investment banking division. Before that, billing systems and data platforms at Avero.</span></div></li>
-    <li><span class="as">A storyteller</span><div><a href="/story/">The storybook</a><span class="d">How I got here, as a short illustrated book whose pages turn.</span></div></li>
-    <li><span class="as">A tinkerer</span><div><a href="/codex/">The codex</a><span class="d">My work drawn like a page of Leonardo's notebooks, with the data inside the sentences.</span></div></li>
+  <h2 class="label">How I see myself</h2>
+  <ul class="list">
+    <li><a class="row" href="/work/atriums/"><span class="as">A builder</span><span><span class="t">Atriums AI</span><span class="d">A room where a team talks through an idea and AI builds it before the meeting ends.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="row" href="/work/ai-in-banking/"><span class="as">An expert</span><span><span class="t">AI in investment banking</span><span class="d">I launched Jefferies' first LLM-powered app and rolled out an AI agent across its investment banking division.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="row" href="/work/storybook/"><span class="as">A storyteller</span><span><span class="t">The storybook</span><span class="d">How I got here, as a short illustrated book whose pages turn.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+    <li><a class="row" href="/work/codex/"><span class="as">A tinkerer</span><span><span class="t">The codex</span><span class="d">My work drawn like a page of Leonardo's notebooks, with the data inside the sentences.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
   </ul>
 
-  <footer>
+  <footer class="contact">
     <a href="mailto:gonzalezjulius.c@gmail.com">gonzalezjulius.c@gmail.com</a>
     <a href="https://www.linkedin.com/in/juliuscgonzalez">LinkedIn</a>
     <a href="https://github.com/watthell234">GitHub</a>
