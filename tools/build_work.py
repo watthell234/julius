@@ -155,6 +155,7 @@ def page(i: int, p: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(p['title'])} · Julius Gonzalez</title>
 <meta name="description" content="{esc(p['lede'])}">
+<link rel="canonical" href="https://juliuscgonzalez.com/work/{p['slug']}/">
 <meta name="claude:search" content="{esc(search)}">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
