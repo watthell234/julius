@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Codex of the work</title>
+<meta name="claude:search" content="A single notebook folio in the manner of a Renaissance codex, where small data drawings sit inside the sentences about a career in product, data and finance. Text wraps around pen-and-ink diagrams with lettered parts, word-sized bars and tally marks, a sunflower of dots and a drawn machine. It resembles a page from Leonardo's notebooks or a Tufte example of words and pictures together.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400;1,500;1,700&family=Alegreya+SC:wght@500&family=Italianno&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#efe2c4,#1f1710);
+  --paper2:light-dark(#e6d4ac,#2a1f15);
+  --ink:light-dark(#36220f,#ead9b8);
+  --ink2:light-dark(#6b4e2e,#bfa67d);
+  --red:light-dark(#a3402a,#e0835e);
+  --wash:light-dark(rgba(120,80,30,.13),rgba(230,190,130,.08));
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper)}
+body{
+  margin:0;color:var(--ink);overflow-x:clip;
+  font:italic 400 clamp(17px,1.05vw + 12px,20px)/1.55 "Alegreya",Georgia,serif;
+  background:
+    radial-gradient(60% 40% at 12% 8%,var(--wash),transparent 70%),
+    radial-gradient(40% 30% at 92% 70%,var(--wash),transparent 70%),
+    radial-gradient(120% 90% at 50% 40%,var(--paper) 55%,var(--paper2));
+  min-height:100vh;
+}
+.folio{
+  max-width:1120px;margin:0 auto;
+  padding-block:clamp(20px,4vw,56px) 64px;
+  padding-left:max(5vw,16px,env(safe-area-inset-left,0px));
+  padding-right:max(5vw,16px,env(safe-area-inset-right,0px));
+}
+.head{display:flex;justify-content:space-between;gap:1em;color:var(--ink2);font-size:.85em;border-bottom:1px solid var(--ink2);padding-bottom:.35em}
+.head a{color:inherit}
+.fol{font-family:"Italianno",cursive;font-size:1.9em;line-height:.6;color:var(--red)}
+h1{font-weight:500;font-size:clamp(36px,5vw,54px);line-height:1.05;margin:.5em 0 .15em;letter-spacing:-.01em}
+.lede{color:var(--ink2);max-width:40em;margin:0 0 1.6em}
+h2{font-weight:500;font-size:1.45em;line-height:1.15;margin:1.6em 0 .4em}
+h2 .sc,.sc{font:500 .78em "Alegreya SC",Georgia,serif;font-style:normal;color:var(--red)}
+p{margin:0 0 .85em;hyphens:auto}
+b{font-weight:700}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:0 2.5em}
+.marg{font-size:.82em;line-height:1.35;color:var(--red);padding-top:.4em}
+.marg p{margin:0 0 2.2em}
+.marg .k{font-family:"Italianno",cursive;font-size:1.6em;line-height:1}
+@media (max-width:860px){
+  .sheet{display:block}
+  .marg{border-left:2px solid var(--red);padding:.1em 0 .1em .9em;margin:1em 0}
+  .marg p{margin:.3em 0}
+}
+
+/* drawings float and the words wrap around them, as on the folio */
+svg{overflow:visible}
+.fig svg{display:block;width:100%;height:auto}
+.draw text{font-family:"Alegreya",Georgia,serif;font-style:italic;fill:var(--ink)}
+.draw .ln{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+.draw .thin{fill:none;stroke:var(--ink2);stroke-width:.7}
+.draw .dot{stroke-dasharray:1.5 3}
+.draw .r{stroke:var(--red);fill:none}
+.draw .rf{fill:var(--red)}
+.draw .hatch{fill:url(#hatch)}
+.draw .lt{font-size:13px;fill:var(--red)}
+.draw .sm{font-size:11px;fill:var(--ink2)}
+.draw .lab{font-size:12.5px}
+.fig{margin:0}
+.fig figcaption{font-size:.8em;line-height:1.3;color:var(--ink2);margin-top:.2em}
+.ascent{float:right;width:min(54%,430px);margin:.2em 0 .6em 1.4em;shape-outside:inset(0 0 0 0 round 30% 0 0 0);shape-margin:.6em}
+.flower{float:left;width:min(40%,250px);margin:.3em 1.4em .4em 0;shape-outside:circle(50%);shape-margin:.8em}
+.draw .arc{font-size:12px;fill:var(--ink2);letter-spacing:.02em}
+@media (max-width:560px){
+  .ascent,.flower{float:none;width:100%;margin:.4em 0 1em}
+  .flower svg{max-width:240px;display:block;margin:0 auto}
+}
+.clear{clear:both}
+
+/* word-sized graphics living inside sentences */
+.w{display:inline-block;height:.95em;vertical-align:-.12em;margin:0 .15em}
+.w line,.w path,.w rect{stroke:var(--ink);stroke-width:1.3;fill:none;stroke-linecap:round}
+.w .fill{fill:var(--ink);stroke:none}
+.w .red{stroke:var(--red)}
+.w .redf{fill:var(--red);stroke:none}
+.yr{font-size:.82em;color:var(--ink2)}
+
+/* the machine: text on either side of the drawing */
+.machine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:1.6em;align-items:center;margin-top:.6em}
+.machine p{font-size:.95em}
+@media (max-width:760px){.machine{grid-template-columns:minmax(0,1fr)}.machine .fig{order:-1;max-width:420px;margin:0 auto}}
+
+.mirror{all:unset;cursor:pointer;display:block;margin:2.2em auto .4em;text-align:center;font:400 clamp(34px,5vw,52px)/1 "Italianno",cursive;color:var(--red);transform:scaleX(-1);transition:transform .6s ease}
+.mirror.read{transform:none}
+.mirror:focus-visible{outline:2px dashed var(--red);outline-offset:6px}
+.mnote{text-align:center;font-size:.8em;color:var(--ink2);margin:0}
+@media (prefers-reduced-motion:reduce){.mirror{transition:none}}
+.foot{margin-top:3em;border-top:1px solid var(--ink2);padding-top:.6em;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6em;font-size:.85em;color:var(--ink2)}
+.foot a{color:var(--red)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width=".6" opacity=".55"/>
+    </pattern>
+    <filter id="pen" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="1.8"/>
+    </filter>
+  </defs>
+</svg>
+
+<main class="folio">
+  <div class="head"><span>The notebooks of Julius Gonzalez</span><span class="fol" aria-label="folio 7 recto">fol. 7 r.</span></div>
+
+  <h1>Of the work, and its measures</h1>
+  <p class="lede">Ten years where product, data and finance meet, written the way Leonardo kept his notebooks: the drawings and the words on the same page, so neither has to explain the other.</p>
+
+  <div class="sheet">
+    <article>
+      <h2><span class="sc">i.</span> Of time</h2>
+
+      <figure class="fig ascent">
+        <svg class="draw" viewBox="0 0 330 272" role="img" aria-labelledby="as-t" style="color:var(--ink2)">
+          <title id="as-t">The ascent: Avero from January 2016 to October 2021, Jefferies data analyst to May 2023, then product strategist to today, with Atriums at the summit. Horizontal distance is time, to scale.</title>
+          <g filter="url(#pen)">
+            <path class="hatch" d="M14 240 C22 222 26 200 32.4 190 H172.2 L175.8 140 H210.6 L213.5 95 H299 V240 Z"/>
+            <path class="ln" d="M14 240 C22 222 26 200 32.4 190 H172.2 L175.8 140 H210.6 L213.5 95 H299"/>
+            <path class="ln dot" d="M299 95 V240"/>
+            <line class="thin dot" x1="32.4" y1="190" x2="32.4" y2="246"/>
+            <line class="thin dot" x1="175.8" y1="140" x2="175.8" y2="246"/>
+            <line class="thin dot" x1="213.5" y1="95" x2="213.5" y2="246"/>
+            <line class="ln" x1="8" y1="246" x2="312" y2="246"/>
+            <path class="ln" d="M32.4 246v4M81 246v4M129.6 246v4M178.2 246v4M226.8 246v4M275.4 246v4"/>
+            <path class="ln" d="M299 95 V56"/>
+            <path class="rf" d="M299 56 L280 62 L299 69 Z"/>
+          </g>
+          <text class="lab" x="100" y="183" text-anchor="middle">Avero</text>
+          <text class="sm" x="193" y="133" text-anchor="middle">analyst</text>
+          <text class="lab" x="256" y="88" text-anchor="middle">Product strategist</text>
+          <text class="sm" x="276" y="52" text-anchor="end">Atriums, after hours</text>
+          <text class="lt" x="22" y="186">a</text>
+          <text class="lt" x="166" y="136">b</text>
+          <text class="lt" x="204" y="91">c</text>
+          <text class="lt" x="304" y="62">d</text>
+          <text class="sm" x="32.4" y="264" text-anchor="middle">2016</text>
+          <text class="sm" x="81" y="264" text-anchor="middle">2018</text>
+          <text class="sm" x="129.6" y="264" text-anchor="middle">2020</text>
+          <text class="sm" x="178.2" y="264" text-anchor="middle">2022</text>
+          <text class="sm" x="226.8" y="264" text-anchor="middle">2024</text>
+          <text class="sm" x="275.4" y="264" text-anchor="middle">2026</text>
+        </svg>
+        <figcaption>The ascent. Left to right is time, drawn to scale; each step up is a new role, not a measure of height.</figcaption>
+      </figure>
+
+      <p>The climb begins at the foot of the drawing, Binghamton, December 2015. From <b class="sc">a</b> to <b class="sc">b</b> I spent five years and nine months at <b>Avero</b><svg class="w" viewBox="0 0 54 12" style="width:3.2em" aria-hidden="true"><line x1="1" y1="6" x2="53" y2="6"/><line x1="1" y1="2" x2="1" y2="10"/><line x1="53" y1="2" x2="53" y2="10"/></svg>as Product Owner and Data Analyst, owning the sales, onboarding and billing platform end to end.</p>
+      <p>At <b class="sc">b</b> the path turns to <b>Jefferies</b>, first as a Data Analyst for a year and seven months<svg class="w" viewBox="0 0 16 12" style="width:.95em" aria-hidden="true"><line x1="1" y1="6" x2="15" y2="6"/><line x1="1" y1="2" x2="1" y2="10"/><line x1="15" y1="2" x2="15" y2="10"/></svg>running SQL and Python for M&amp;A sell-side deals. From <b class="sc">c</b> onward, three and a half years<svg class="w" viewBox="0 0 34 12" style="width:2em" aria-hidden="true"><line x1="1" y1="6" x2="33" y2="6"/><line x1="1" y1="2" x2="1" y2="10"/><line class="red" x1="33" y1="2" x2="33" y2="10"/></svg>as Product Strategist in Investment Banking, Associate and then Vice President. The flag at <b class="sc">d</b> is Atriums, built outside the day job.</p>
+      <p class="yr">Each small bar in these lines is drawn to the same scale as the ascent: about a third of an inch to the year.</p>
+
+      <div class="clear"></div>
+      <h2><span class="sc">ii.</span> Of the people served</h2>
+
+      <figure class="fig flower">
+        <svg class="draw" id="flower" viewBox="-124 -124 248 248" role="img" aria-labelledby="fl-t"><title id="fl-t">150 points, each ten people, for the 1,500 professionals served; 20 in red for the 200 senior bankers among them.</title></svg>
+      </figure>
+
+      <p>The products I lead at Jefferies are used by about <b>1,500</b> professionals, and <b>200</b><svg class="w" viewBox="0 0 22 12" style="width:1.3em" aria-hidden="true"><circle class="redf" cx="3" cy="6" r="2.2"/><circle class="redf" cx="10" cy="6" r="2.2"/><circle class="fill" cx="17" cy="6" r="1.2" opacity=".35"/></svg>of them are senior bankers whose time is the most expensive in the building. I seeded the figure the way a sunflower sets its seeds, each one turned by the golden angle from the last, so the crowd fills the circle without gaps and the senior bankers fall where they may, scattered through it rather than set apart, which is how they actually use the work.</p>
+      <p>I led data scientists, engineers, delivery and business leaders to launch the firm's <b>first</b> application built on a large language model<svg class="w" viewBox="0 0 30 12" style="width:1.8em" aria-hidden="true"><line x1="1" y1="6" x2="29" y2="6" opacity=".4"/><circle class="redf" cx="5" cy="6" r="2.6"/></svg>the earliest point on a line that is still being drawn. Before that, my analysis supported more than <b>$2&nbsp;billion</b> in sell-side deals<svg class="w" viewBox="0 0 26 12" style="width:1.5em" aria-hidden="true"><rect class="fill" x="1" y="3" width="8" height="7"/><rect class="fill" x="11" y="3" width="8" height="7"/><path d="M22 6.5h3M23.5 5v3"/></svg>a billion to each block, and more beyond.</p>
+
+      <div class="clear"></div>
+      <h2><span class="sc">iii.</span> Of customers counted and kept</h2>
+      <p>At Avero I published the reporting on the restaurant industry's recovery after COVID to more than <b>2,000</b> customers, counted here in tallies of a hundred<svg class="w" viewBox="0 0 96 14" style="width:5.4em" aria-hidden="true"><path d="M2 2v10M5 2v10M8 2v10M11 2v10M0 10L13 4 M26 2v10M29 2v10M32 2v10M35 2v10M24 10L37 4 M50 2v10M53 2v10M56 2v10M59 2v10M48 10L61 4 M74 2v10M77 2v10M80 2v10M83 2v10M72 10L85 4"/><path class="red" d="M90 7h5M92.5 4.5v5"/></svg>and moved the company's data into Snowflake and Power BI.</p>
+      <p>When we rebuilt billing and onboarding, churn among new customers fell by <b>eleven percent</b><svg class="w" viewBox="0 0 40 14" style="width:2.4em" aria-hidden="true"><line x1="3" y1="2" x2="37" y2="12" opacity=".7"/><circle class="fill" cx="3" cy="2" r="1.8"/><circle class="redf" cx="37" cy="12" r="2.2"/></svg>, a line that falls from one hundred to eighty-nine, which in a subscription business is the difference between filling a bucket and bailing it.</p>
+
+    </article>
+
+    <aside class="marg" aria-label="Notes in the margin">
+      <p><span class="k">nota</span><br>The foot of the hill is Binghamton, where I first fell for startups. Before it: eleven years in the Dominican Republic, New York, and community college.</p>
+      <p>The bars are measured, not guessed: January 2016 to October 2021; October 2021 to May 2023; May 2023 to today.</p>
+      <p><span class="k">nota</span><br>Before all of it, a magic book: blank pages brought to life by projection. Two school districts were ready. The CTO quit, so I learned to build.</p>
+    </aside>
+  </div>
+
+  <h2><span class="sc">iv.</span> Of a machine for turning talk into things</h2>
+  <div class="machine">
+    <p>The team at <b class="sc">a</b> talks through an idea, as people do, out loud and out of order. Their words fall into the hopper <b class="sc">b</b>, where what they mean is drawn off from what they merely said, and becomes an idea on the board.</p>
+    <figure class="fig">
+      <svg class="draw" viewBox="0 0 360 340" role="img" aria-labelledby="mc-t" style="color:var(--ink2)">
+        <title id="mc-t">The Atriums machine: a team talks at a; their talk enters a hopper b; coding agents at c, drawn as gears, build three versions e, f and g; the room marks f, which goes to GitHub with a spec at h.</title>
+        <g filter="url(#pen)">
+          <circle class="ln" cx="38" cy="38" r="9"/><path class="ln" d="M24 62 C26 50 50 50 52 62"/>
+          <circle class="ln" cx="30" cy="92" r="9"/><path class="ln" d="M16 116 C18 104 42 104 44 116"/>
+          <circle class="ln" cx="48" cy="140" r="9"/><path class="ln" d="M34 164 C36 152 60 152 62 164"/>
+          <path class="thin" d="M60 34 q6 6 0 12 M66 30 q9 10 0 20 M72 26 q12 14 0 28"/>
+          <path class="thin" d="M52 88 q6 6 0 12 M58 84 q9 10 0 20"/>
+          <path class="thin" d="M70 136 q6 6 0 12 M76 132 q9 10 0 20"/>
+          <path class="thin dot" d="M84 42 C110 40 125 46 142 52 M66 94 C100 90 120 70 145 58 M88 142 C120 130 130 90 150 62"/>
+          <ellipse class="ln" cx="200" cy="54" rx="58" ry="10"/>
+          <path class="hatch" d="M142 54 L190 122 H210 L258 54 A58 10 0 0 1 142 54Z"/>
+          <path class="ln" d="M142 54 L190 122 V134 M258 54 L210 122 V134"/>
+          <path class="hatch" d="M200.0 172.0 L204.8 175.8 L204.0 179.5 L198.2 181.2 L196.8 184.0 L199.0 189.7 L196.5 192.5 L190.6 191.0 L188.0 192.8 L187.1 198.8 L183.5 200.0 L179.1 195.8 L176.0 196.0 L172.2 200.8 L168.5 200.0 L166.8 194.2 L164.0 192.8 L158.3 195.0 L155.5 192.5 L157.0 186.6 L155.2 184.0 L149.2 183.1 L148.0 179.5 L152.2 175.1 L152.0 172.0 L147.2 168.2 L148.0 164.5 L153.8 162.8 L155.2 160.0 L153.0 154.3 L155.5 151.5 L161.4 153.0 L164.0 151.2 L164.9 145.2 L168.5 144.0 L172.9 148.2 L176.0 148.0 L179.8 143.2 L183.5 144.0 L185.2 149.8 L188.0 151.2 L193.7 149.0 L196.5 151.5 L195.0 157.4 L196.8 160.0 L202.8 160.9 L204.0 164.5 L199.8 168.9Z"/>
+          <path class="ln" d="M200.0 172.0 L204.8 175.8 L204.0 179.5 L198.2 181.2 L196.8 184.0 L199.0 189.7 L196.5 192.5 L190.6 191.0 L188.0 192.8 L187.1 198.8 L183.5 200.0 L179.1 195.8 L176.0 196.0 L172.2 200.8 L168.5 200.0 L166.8 194.2 L164.0 192.8 L158.3 195.0 L155.5 192.5 L157.0 186.6 L155.2 184.0 L149.2 183.1 L148.0 179.5 L152.2 175.1 L152.0 172.0 L147.2 168.2 L148.0 164.5 L153.8 162.8 L155.2 160.0 L153.0 154.3 L155.5 151.5 L161.4 153.0 L164.0 151.2 L164.9 145.2 L168.5 144.0 L172.9 148.2 L176.0 148.0 L179.8 143.2 L183.5 144.0 L185.2 149.8 L188.0 151.2 L193.7 149.0 L196.5 151.5 L195.0 157.4 L196.8 160.0 L202.8 160.9 L204.0 164.5 L199.8 168.9Z"/>
+          <circle class="ln" cx="176" cy="172" r="6"/>
+          <path class="ln" d="M241.0 190.0 L245.7 193.8 L244.7 197.5 L238.7 198.5 L237.0 200.9 L238.1 206.9 L235.0 209.1 L229.8 206.0 L227.0 206.7 L224.0 212.0 L220.2 211.7 L218.2 206.0 L215.5 204.7 L209.9 206.9 L207.1 204.1 L209.3 198.5 L208.0 195.8 L202.3 193.8 L202.0 190.0 L207.3 187.0 L208.0 184.2 L204.9 179.0 L207.1 175.9 L213.1 177.0 L215.5 175.3 L216.5 169.3 L220.2 168.3 L224.0 173.0 L227.0 173.3 L231.5 169.3 L235.0 170.9 L234.9 177.0 L237.0 179.1 L243.1 179.0 L244.7 182.5 L240.7 187.0Z"/>
+          <circle class="ln" cx="224" cy="190" r="4.5"/>
+          <path class="thin dot" d="M176 204 L128 238 M190 210 L190 238 M224 214 L252 238"/>
+          <rect class="ln" x="100" y="240" width="56" height="42" rx="2"/><path class="thin" d="M106 250h30M106 258h40M106 266h22"/>
+          <rect class="ln" x="162" y="240" width="56" height="42" rx="2"/><path class="thin" d="M168 248h44v14h-44z M168 270h26"/>
+          <rect class="ln" x="224" y="240" width="56" height="42" rx="2"/><path class="thin" d="M230 250 l10 10 l10 -10 l10 10 l10 -10 M230 272h36"/>
+          <path class="r" stroke-width="2" d="M178 230 l7 6 l13 -14"/>
+          <path class="ln" d="M190 284 V306 m-5 -6 l5 6 l5 -6"/>
+          <rect class="ln" x="146" y="310" width="88" height="24" rx="2"/>
+        </g>
+        <text class="lab" x="190" y="327" text-anchor="middle">GitHub + spec</text>
+        <text class="lt" x="12" y="30">a</text>
+        <text class="lt" x="266" y="50">b</text>
+        <text class="lt" x="134" y="154">c</text>
+        <text class="lt" x="110" y="298">e</text>
+        <text class="lt" x="198" y="298" style="font-weight:700">f</text>
+        <text class="lt" x="270" y="298">g</text>
+        <text class="lt" x="240" y="328">h</text>
+        <text class="sm" x="252" y="222">agents</text>
+        <text class="sm" x="262" y="68">the idea, distilled</text>
+      </svg>
+    </figure>
+    <p>The gears at <b class="sc">c</b> are AI coding agents. They build while the talk goes on, so by the time the thought is finished there are working versions at <b class="sc">e</b>, <b class="sc">f</b> and <b class="sc">g</b>, side by side. The room votes, the mark falls on <b class="sc">f</b>, and the winner goes to <b class="sc">h</b>, pushed to GitHub with a spec. This is <a href="https://www.atriums.ai/" target="_blank" rel="noopener" style="color:var(--red)">Atriums</a>: from conversation to working prototype in one meeting.</p>
+  </div>
+
+  <button class="mirror" id="mirror" type="button" aria-label="When you're blocked, learn your way through it. Tap to read it the right way round.">When you're blocked, learn your way through it.</button>
+  <p class="mnote" id="mnote">Written backwards, as he wrote. Tap to read it.</p>
+
+  <div class="foot">
+    <span>Julius Gonzalez · Product, data, and builder after hours</span>
+    <a id="back" href="./">Return to the storybook</a>
+  </div>
+</main>
+
+<script>
+{
+  const NS = "http://www.w3.org/2000/svg";
+  const fl = document.getElementById("flower");
+  const g = document.createElementNS(NS, "g");
+  const N = 150, ang = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const r = 8.2 * Math.sqrt(i + .5), t = i * ang;
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", (r * Math.cos(t)).toFixed(1));
+    c.setAttribute("cy", (r * Math.sin(t)).toFixed(1));
+    const red = i % 15 === 7 || i % 15 === 14 ? true : false;
+    c.setAttribute("r", red ? 3.6 : 2.7);
+    c.setAttribute("class", red ? "rf" : "");
+    if (!red) c.setAttribute("fill", "var(--ink)");
+    g.appendChild(c);
+  }
+  const ring = document.createElementNS(NS, "circle");
+  ring.setAttribute("r", 106); ring.setAttribute("class", "thin dot");
+  fl.appendChild(ring); fl.appendChild(g);
+  /* the caption runs round the foot of the circle, as a label would on a drawn instrument */
+  const arc = document.createElementNS(NS, "path");
+  arc.setAttribute("id", "arcpath"); arc.setAttribute("fill", "none");
+  arc.setAttribute("d", "M-118 0 A118 118 0 0 0 118 0");
+  const tx = document.createElementNS(NS, "text"), tp = document.createElementNS(NS, "textPath");
+  tx.setAttribute("class", "arc");
+  tp.setAttribute("href", "#arcpath"); tp.setAttribute("startOffset", "50%"); tp.setAttribute("text-anchor", "middle");
+  tp.textContent = "each point is ten people \u00b7 in red, the senior bankers";
+  tx.appendChild(tp); fl.appendChild(arc); fl.appendChild(tx);
+
+  const m = document.getElementById("mirror"), n = document.getElementById("mnote");
+  m.addEventListener("click", () => {
+    const on = m.classList.toggle("read");
+    n.textContent = on ? "Tap again to turn it back." : "Written backwards, as he wrote. Tap to read it.";
+  });
+}
+</script>
+</body>
+</html>
