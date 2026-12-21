@@ -16,10 +16,10 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ## Editing
 `story/index.html` is generated. Edit `tools/book.html` (one `<section class="page">` per page; keep an even page count so spreads pair up), then rebuild:
 ```bash
-mkdir -p .build/geo work/tools && cd .build/geo
+mkdir -p .build/geo .build/tools && cd .build/geo
 curl -sO https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz && mkdir -p wa && tar -xzf world-atlas-2.0.2.tgz -C wa
 curl -sO https://registry.npmjs.org/us-atlas/-/us-atlas-3.0.1.tgz && mkdir -p us && tar -xzf us-atlas-3.0.1.tgz -C us
-cd ../.. && cp tools/book.html tools/mapsvg.html work/tools/
+cd ../.. && cp tools/book.html tools/mapsvg.html .build/tools/
 python3 tools/geo.py .build/geo .build/geo/map.json && python3 tools/build_book.py .build story/index.html
 ```
 For a quick text fix you can also edit `story/index.html` directly.
