@@ -1,6 +1,6 @@
 <h3>Hey, I'm Julius. Nice to meet you.</h3>
 
-<a href="https://www.linkedin.com/in/juliuscgonzalez"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a> <a href="https://www.atriums.ai/"><img src="https://img.shields.io/badge/atriums.ai-8b1e1e?style=flat-square" alt="atriums.ai" /></a> <a href="https://watthell234.github.io/julius/"><img src="https://img.shields.io/badge/Read%20the%20story-2f5236?style=flat-square" alt="Read the story" /></a>
+<a href="https://www.linkedin.com/in/juliuscgonzalez"><img src="https://img.shields.io/badge/LinkedIn-0a66c2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a> <a href="https://www.atriums.ai/"><img src="https://img.shields.io/badge/atriums.ai-8b1e1e?style=flat-square" alt="atriums.ai" /></a> <a href="https://juliuscgonzalez.com"><img src="https://img.shields.io/badge/juliuscgonzalez.com-2f5236?style=flat-square" alt="juliuscgonzalez.com" /></a>
 
 <a href="https://www.atriums.ai/"><img src="assets/projects.jpg" alt="Four projects: the Atriums AI landing page, my storybook website open to its map of the journey from the Dominican Republic to New York, an Atriums room turning a conversation into ideas, and BiblioZuri, a tree library for Zuri's books" width="100%" /></a>
 
