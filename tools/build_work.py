@@ -26,11 +26,11 @@ PROJECTS = [
         "cta": ("Visit atriums.ai", "https://www.atriums.ai/", "Opens the live product"),
         "shots": [
             ("atriums-1.jpg", "The front door: start a meeting, or join one with a code."),
-            ("atriums-2.jpg", "Inside a room: the conversation is distilled into ideas, and each idea can be built."),
+            ("atriums-2.jpg", "Inside a room: an idea from the conversation lands on the board as a design, ready to hand to a coding agent."),
         ],
         "what": [
-            "People join a live room and talk. Atriums listens, pulls the ideas worth building out of the conversation, and puts them on a shared board.",
-            "AI coding agents build those ideas while the talk goes on. The group compares the versions side by side, votes, and pushes the winner to GitHub with a spec.",
+            "Two people talk. Atriums listens, distills the ideas worth building out of the conversation, and lands each one on a shared board as a design. You can also type an idea, or bring an existing project into the room.",
+            "Hand a design to Build and your connected coding agent makes a working prototype while the meeting continues. Ideas move from the board to a list to live prototypes the whole room can open.",
         ],
         "why": [
             "Most meetings end with a list of things someone will build later. I wanted the meeting to end with the thing itself, so the next conversation starts from something real.",
