@@ -65,6 +65,6 @@ dl.facts dd{margin:0}
 .pn .n{text-align:right}
 @media (max-width:480px){.pn{grid-template-columns:minmax(0,1fr)}.pn .n{text-align:left}}
 .blurb{margin-top:1.6em}
-.portrait{margin:2em 0 0}
+.portrait{margin:2em 0 0;max-width:280px}
 .portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--card)}
 .portrait figcaption{font-size:14px;color:var(--mute);margin-top:.6em}
