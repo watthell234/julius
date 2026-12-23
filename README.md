@@ -14,6 +14,16 @@ python3 -m http.server 8000   # then open http://localhost:8000
 - **Vercel / Netlify:** import the repo; framework "Other", no build command, output dir `.`
 
 ## Editing
+
+### In the browser
+Open https://juliuscgonzalez.com/edit/ and sign in with a fine-grained GitHub token
+(only this repo, **Contents: Read and write**). Pick a page, click text to rewrite it,
+click a photo to replace it, then **Publish**. Each publish is a commit to the
+production branch, and Cloudflare redeploys in about a minute. It covers the home
+page and the four `work/` pages; the storybook and codex are hand-built and are edited
+in code. Because the editor commits to the branch, pull before pushing local work.
+
+### In code
 `story/index.html` is generated. Edit `tools/book.html` (one `<section class="page">` per page; keep an even page count so spreads pair up), then rebuild:
 ```bash
 mkdir -p .build/geo .build/tools && cd .build/geo

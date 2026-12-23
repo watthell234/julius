@@ -6,6 +6,10 @@ opens the full standalone piece and links to the previous and next project,
 so no page is a dead end.
 
     python3 tools/build_work.py        # run from the repo root
+
+Since the browser editor (/edit/) arrived, the pages under work/ can be edited
+live, so they may now be newer than this list. Running this overwrites them:
+copy any edits back into PROJECTS first, or only use it to add a new page.
 """
 from __future__ import annotations
 

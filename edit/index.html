@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src https://api.github.com; frame-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Edit · Julius Gonzalez</title>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/edit/editor.css">
+</head>
+<body>
+<header class="bar">
+  <strong>Site editor</strong>
+  <label class="pick">Page
+    <select id="page">
+      <option value="index.html">Home</option>
+      <option value="work/atriums/index.html">Atriums AI</option>
+      <option value="work/ai-in-banking/index.html">AI in investment banking</option>
+      <option value="work/storybook/index.html">The storybook (portfolio page)</option>
+      <option value="work/codex/index.html">The codex (portfolio page)</option>
+    </select>
+  </label>
+  <span class="tools" id="tools" hidden>
+    <button type="button" data-cmd="bold" title="Bold (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-cmd="italic" title="Italic (Ctrl+I)"><i>I</i></button>
+    <button type="button" id="link" title="Link the selected words">Link</button>
+  </span>
+  <span class="grow"></span>
+  <span id="status" class="status" aria-live="polite"></span>
+  <button type="button" id="undo" class="ghost" hidden>Discard</button>
+  <button type="button" id="save" hidden disabled>Publish</button>
+  <button type="button" id="signout" class="ghost" hidden>Sign out</button>
+</header>
+
+<section id="signin" class="signin" hidden>
+  <h1>Sign in with a GitHub token</h1>
+  <p>The editor saves straight to the <code>watthell234/julius</code> repository, and Cloudflare republishes the site about a minute later. It needs a GitHub token that can write to that one repository.</p>
+  <ol>
+    <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li>
+    <li>Name it "Site editor" and pick an expiration.</li>
+    <li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>julius</b>.</li>
+    <li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>. Nothing else.</li>
+    <li>Generate it and paste it here.</li>
+  </ol>
+  <form id="tokform">
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub token">
+    <label class="remember"><input type="checkbox" id="remember" checked> Remember on this device</label>
+    <button type="submit">Sign in</button>
+  </form>
+  <p class="mute">The token stays in this browser only. It is sent to nobody but GitHub.</p>
+</section>
+
+<p id="hint" class="hint" hidden>Click any text to rewrite it. Click a photo to replace it. Links don't open while you edit.</p>
+<iframe id="frame" title="Page being edited" hidden></iframe>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="/edit/editor.js"></script>
+</body>
+</html>
