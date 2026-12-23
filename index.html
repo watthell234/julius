@@ -13,38 +13,81 @@
 <meta property="og:image" content="https://juliuscgonzalez.com/assets/julius.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Julius Gonzalez", "alternateName": "Julius C. Gonzalez", "url": "https://juliuscgonzalez.com/", "image": "https://juliuscgonzalez.com/assets/julius.jpg", "jobTitle": "Vice President, Product Strategist, Investment Banking", "worksFor": {"@type": "Organization", "name": "Jefferies"}, "founder": {"@type": "Organization", "name": "Atriums AI", "url": "https://www.atriums.ai/"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Binghamton University"}, "homeLocation": {"@type": "Place", "name": "New York, NY"}, "knowsAbout": ["AI in investment banking", "Product strategy", "Fintech", "Billing systems", "SQL", "Python"], "sameAs": ["https://www.linkedin.com/in/juliuscgonzalez", "https://github.com/watthell234", "https://www.atriums.ai/"]}</script>
-<meta name="claude:search" content="A plain personal landing page with a name, a one-line introduction and a short list of how the person sees themselves, each linking to something they made or know: an AI startup, an area of expertise, an illustrated storybook and a notebook-style folio. Contact links sit at the bottom. It resembles a minimal personal homepage.">
+<meta name="claude:search" content="A personal homepage on a black ground with thin ruled lines: a short introduction beside a portrait, the person's name set large, a grid of four projects with previews, a short about section and a table of experience. Contact links sit in the header and at the bottom. It resembles a designer's portfolio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
-<body>
-<main class="wrap narrow">
+<body class="home">
+<header class="bar">
+  <a class="me" href="/">Julius Gonzalez</a>
+  <nav aria-label="Site"><b>Links</b><span><a href="#work">Work</a>, <a href="#about">About</a>, <a href="https://www.linkedin.com/in/juliuscgonzalez">LinkedIn</a>, <a href="https://github.com/watthell234">GitHub</a></span></nav>
+  <p><b>Born in the US, raised in the Dominican Republic</b><span>Based in New York</span></p>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="lede">Product strategist in investment banking by day, building <a href="https://www.atriums.ai/">Atriums AI</a> after hours.</p>
+      <div class="cta"><a class="btn" href="mailto:gonzalezjulius.c@gmail.com">Contact</a><a class="btn line" href="#work">See work</a></div>
+    </div>
+    <figure class="portrait">
+      <img src="/assets/julius.jpg" width="1200" height="1500" alt="Julius Gonzalez on a couch under a screen showing his Atriums presentation, Turning conversations into things you can use.">
+      <figcaption>Presenting Atriums at Builder Day, November 2026.</figcaption>
+    </figure>
+  </section>
   <h1>Julius Gonzalez</h1>
-  <p>Product strategist in investment banking by day, building <a href="https://www.atriums.ai/">Atriums AI</a> after hours. Born in the US, raised in the Dominican Republic, based in New York.</p>
-  <figure class="portrait">
-    <img src="/assets/julius.jpg" width="1200" height="1500" alt="Julius Gonzalez on a couch under a screen showing his Atriums presentation, Turning conversations into things you can use.">
-    <figcaption>Presenting Atriums at Builder Day, November 2026.</figcaption>
-  </figure>
-  <div class="blurb">
-    <p>This site was created to make it easier for people to understand who I am and what I do. Frequently, people ask me, &ldquo;What is it that you do again?&rdquo; My family dubbed me the Chandler from <i>Friends</i>. I&rsquo;ve gone through many phases of who I am, and I&rsquo;m currently using AI to explore my creative side.</p>
-  </div>
-
-  <h2 class="label">How I see myself</h2>
-  <ul class="list">
-    <li><a class="row" href="/work/atriums/"><span class="as">A builder</span><span><span class="t">Atriums AI</span><span class="d">A room where a team talks through an idea and AI builds it before the meeting ends.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a class="row" href="/work/ai-in-banking/"><span class="as">An expert</span><span><span class="t">AI in investment banking</span><span class="d">I launched Jefferies' first LLM-powered app and rolled out an AI agent across its investment banking division.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a class="row" href="/work/storybook/"><span class="as">A storyteller</span><span><span class="t">The storybook</span><span class="d">How I got here, as a short illustrated book whose pages turn.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
-    <li><a class="row" href="/work/codex/"><span class="as">A tinkerer</span><span><span class="t">The codex</span><span class="d">My work drawn like a page of Leonardo's notebooks, with the data inside the sentences.</span></span><span class="go" aria-hidden="true">&rarr;</span></a></li>
+  <ul class="band">
+    <li>Product strategy</li><li>AI adoption</li><li>Fintech</li><li>Python and SQL</li>
   </ul>
 
-  <footer class="contact">
-    <a href="mailto:gonzalezjulius.c@gmail.com">gonzalezjulius.c@gmail.com</a>
-    <a href="https://www.linkedin.com/in/juliuscgonzalez">LinkedIn</a>
-    <a href="https://github.com/watthell234">GitHub</a>
-  </footer>
+  <section class="sec" id="work">
+    <h2>How I see myself</h2>
+    <ul class="grid">
+      <li><a href="/work/atriums/">
+        <img src="/work/img/atriums-1.jpg" width="1600" height="1000" alt="The Atriums front door: start a meeting, or join one with a code.">
+        <span class="cap"><span class="t">Atriums AI</span><span class="as">A builder</span></span>
+        <span class="d">A room where a team talks through an idea and AI builds it before the meeting ends.</span>
+      </a></li>
+      <li><a href="/work/ai-in-banking/">
+        <span class="stat"><b>1,500</b><span>investment banking professionals using the products I lead</span></span>
+        <span class="cap"><span class="t">AI in investment banking</span><span class="as">An expert</span></span>
+        <span class="d">I launched Jefferies' first LLM-powered app and rolled out an AI agent across its investment banking division.</span>
+      </a></li>
+      <li><a href="/work/storybook/">
+        <img src="/work/img/story-1.jpg" width="1600" height="1000" alt="The storybook open at its frontispiece map and title page.">
+        <span class="cap"><span class="t">The storybook</span><span class="as">A storyteller</span></span>
+        <span class="d">How I got here, as a short illustrated book whose pages turn.</span>
+      </a></li>
+      <li><a href="/work/codex/">
+        <img src="/work/img/codex-1.jpg" width="1600" height="1000" alt="The codex: text wrapped around a drawn ascent.">
+        <span class="cap"><span class="t">The codex</span><span class="as">A tinkerer</span></span>
+        <span class="d">My work drawn like a page of Leonardo's notebooks, with the data inside the sentences.</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="about">
+    <h2>About</h2>
+    <div class="blurb">
+      <p>This site was created to make it easier for people to understand who I am and what I do. Frequently, people ask me, &ldquo;What is it that you do again?&rdquo; My family dubbed me the Chandler from <i>Friends</i>. I&rsquo;ve gone through many phases of who I am, and I&rsquo;m currently using AI to explore my creative side.</p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>Experience</h2>
+    <ul class="rows">
+      <li><span class="t">Atriums AI</span><span class="d">Now</span><span class="d">Founder</span></li>
+      <li><span class="t">Jefferies</span><span class="d">2021 to present</span><span class="d">Vice President, Product Strategist</span></li>
+      <li><span class="t">Avero</span><span class="d">2016 to 2021</span><span class="d">Product Owner and Data Analyst</span></li>
+      <li><span class="t">Binghamton University</span><span class="d">2015</span><span class="d">B.S. Financial Economics</span></li>
+    </ul>
+  </section>
 </main>
+<footer class="foot">
+  <a href="mailto:gonzalezjulius.c@gmail.com">gonzalezjulius.c@gmail.com</a>
+  <span><a href="https://www.linkedin.com/in/juliuscgonzalez">LinkedIn</a> <a href="https://github.com/watthell234">GitHub</a></span>
+</footer>
 </body>
 </html>

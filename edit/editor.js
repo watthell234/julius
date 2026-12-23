@@ -15,7 +15,7 @@ const KEY = "jg-editor-token";
 
 // What can be edited. A "line" is one block of text where Enter does nothing;
 // a "flow" holds several paragraphs (and headings on portfolio pages).
-const LINE = "main h1, main > p, .lede, .kicker, figcaption, dt, dd, .as, .t, .d, .figs b, .figs span";
+const LINE = "main h1, main > p, .lede, .kicker, figcaption, dt, dd, .as, .t, .d, .band li, .stat b, .stat span, .figs b, .figs span";
 const FLOW = ".blurb, .cols > div";
 const SKIP = "nav, .cta, .pn, footer";
 
@@ -98,7 +98,7 @@ function wire(path) {
   const style = live.createElement("style");
   style.textContent =
     "[contenteditable]{outline:1px dashed transparent;outline-offset:4px;border-radius:2px;cursor:text}" +
-    "[contenteditable]:hover{outline-color:#bbb}[contenteditable]:focus{outline:2px solid #8b1e1e}" +
+    "[contenteditable]:hover{outline-color:#bbb}[contenteditable]:focus{outline:2px solid #e07a6a}" +
     "img.jg-img{cursor:pointer;transition:opacity .15s}img.jg-img:hover{opacity:.8}";
   live.head.appendChild(style);
 
